@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FocusFlow - 공부와 업무에 몰입하기 위한 프리미엄 뽀모도로 타이머. 할 일 관리와 백색소음을 한번에 이용하세요.">
+  <title>FocusFlow | 프리미엄 뽀모도로 타이머</title>
+  <!-- Google Fonts: Outfit for clean, modern geometry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons for vector-sharp, premium looking icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-focus">
+  <div class="background-decorations">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <i data-lucide="zap" class="brand-icon"></i>
+        <h1>FocusFlow</h1>
+      </div>
+      <div class="header-actions">
+        <button id="btn-stats" class="icon-button" title="통계 보기">
+          <i data-lucide="bar-chart-2"></i>
+        </button>
+        <button id="btn-settings" class="icon-button" title="설정">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid Content -->
+    <div class="grid-content">
+      
+      <!-- Left: Timer Section -->
+      <section class="timer-section glass-panel">
+        <!-- Mode Tabs -->
+        <nav class="mode-tabs">
+          <button id="tab-focus" class="tab-btn active" data-mode="focus">집중</button>
+          <button id="tab-short-break" class="tab-btn" data-mode="shortBreak">짧은 휴식</button>
+          <button id="tab-long-break" class="tab-btn" data-mode="longBreak">긴 휴식</button>
+        </nav>
+
+        <!-- Circular Timer Container -->
+        <div class="timer-visual-wrapper">
+          <svg class="progress-ring" width="320" height="320">
+            <circle class="progress-ring-track" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="146" cx="160" cy="160" />
+            <circle id="progress-ring-bar" class="progress-ring-bar" stroke="var(--primary-glow)" stroke-width="10" stroke-linecap="round" fill="transparent" r="146" cx="160" cy="160" />
+          </svg>
+          <div class="timer-display">
+            <span id="timer-state-label" class="state-label">FOCUS</span>
+            <span id="timer-countdown" class="time-text">25:00</span>
+            <span id="timer-active-task" class="active-task-label">과제를 선택하세요</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="timer-controls">
+          <button id="btn-reset" class="control-btn secondary" title="초기화">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+          <button id="btn-play-pause" class="control-btn primary" title="시작">
+            <i data-lucide="play" id="play-icon"></i>
+          </button>
+          <button id="btn-skip" class="control-btn secondary" title="건너뛰기">
+            <i data-lucide="skip-forward"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Sub-panels (Tasks & Sound) -->
+      <div class="side-panel-column">
+        
+        <!-- Tasks Card -->
+        <section class="tasks-panel glass-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <i data-lucide="check-square" class="panel-icon"></i>
+              <h2>오늘의 집중 과제</h2>
+            </div>
+            <span id="task-counter" class="badge">0/0</span>
+          </div>
+
+          <div class="task-input-wrapper">
+            <input type="text" id="task-input" placeholder="새로운 과제를 입력하고 Enter를 누르세요..." autocomplete="off">
+            <button id="btn-add-task" class="add-task-btn">
+              <i data-lucide="plus"></i>
+            </button>
+          </div>
+
+          <ul id="task-list" class="task-list">
+            <!-- Dynamic task items -->
+          </ul>
+        </section>
+
+        <!-- Ambient Sound Controls -->
+        <section class="sound-panel glass-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <i data-lucide="volume-2" class="panel-icon"></i>
+              <h2>몰입 백색소음</h2>
+            </div>
+          </div>
+          
+          <div class="ambient-sound-grid">
+            <!-- White Noise -->
+            <div class="sound-control-row">
+              <div class="sound-info">
+                <i data-lucide="wind" class="sound-icon"></i>
+                <span>백색 소음</span>
+              </div>
+              <div class="sound-controls">
+                <button id="btn-ambient-white" class="sound-toggle-btn" data-sound="white">
+                  <i data-lucide="play"></i>
+                </button>
+                <input type="range" id="vol-ambient-white" class="sound-slider" min="0" max="1" step="0.05" value="0.5" disabled>
+              </div>
+            </div>
+
+            <!-- Rain Noise -->
+            <div class="sound-control-row">
+              <div class="sound-info">
+                <i data-lucide="cloud-rain" class="sound-icon"></i>
+                <span>부드러운 빗소리</span>
+              </div>
+              <div class="sound-controls">
+                <button id="btn-ambient-rain" class="sound-toggle-btn" data-sound="rain">
+                  <i data-lucide="play"></i>
+                </button>
+                <input type="range" id="vol-ambient-rain" class="sound-slider" min="0" max="1" step="0.05" value="0.5" disabled>
+              </div>
+            </div>
+
+            <!-- Ocean Waves -->
+            <div class="sound-control-row">
+              <div class="sound-info">
+                <i data-lucide="coffee" class="sound-icon"></i>
+                <span>파도 소리</span>
+              </div>
+              <div class="sound-controls">
+                <button id="btn-ambient-waves" class="sound-toggle-btn" data-sound="waves">
+                  <i data-lucide="play"></i>
+                </button>
+                <input type="range" id="vol-ambient-waves" class="sound-slider" min="0" max="1" step="0.05" value="0.5" disabled>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification Sound Settings -->
+          <div class="alert-sound-section">
+            <div class="sound-info">
+              <i data-lucide="bell" class="sound-icon"></i>
+              <span>알림음 테스트</span>
+            </div>
+            <button id="btn-test-chime" class="btn-text">
+              <i data-lucide="volume-2"></i> 테스트 재생
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Settings -->
+  <div id="modal-settings" class="modal-overlay">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2>타이머 시간 설정</h2>
+        <button id="btn-close-settings" class="icon-button">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label for="set-focus-time">집중 시간 (분)</label>
+          <div class="number-input-wrapper">
+            <input type="number" id="set-focus-time" min="1" max="120" value="25">
+            <span class="unit">분</span>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label for="set-short-break">짧은 휴식 (분)</label>
+          <div class="number-input-wrapper">
+            <input type="number" id="set-short-break" min="1" max="60" value="5">
+            <span class="unit">분</span>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label for="set-long-break">긴 휴식 (분)</label>
+          <div class="number-input-wrapper">
+            <input type="number" id="set-long-break" min="1" max="120" value="15">
+            <span class="unit">분</span>
+          </div>
+        </div>
+        <div class="setting-group-toggle">
+          <div class="toggle-info">
+            <span class="toggle-label">다음 세션 자동 시작</span>
+            <span class="toggle-desc">완료 시 자동으로 집중/휴식을 전환합니다.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="set-auto-start">
+            <span class="slider-round"></span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn-primary-action">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Statistics -->
+  <div id="modal-stats" class="modal-overlay">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h2>집중 통계 대시보드</h2>
+        <button id="btn-close-stats" class="icon-button">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-overview-grid">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-today-pomodoros">0</span>
+            <span class="stat-title">오늘의 뽀모도로</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-today-minutes">0</span>
+            <span class="stat-title">오늘 집중 시간 (분)</span>
+          </div>
+        </div>
+
+        <div class="stats-history-section">
+          <h3>최근 7일 집중 추이</h3>
+          <div class="chart-container">
+            <div class="bar-chart" id="bar-chart-weekly">
+              <!-- Dynamically populated chart bars -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-reset-stats" class="btn-danger-action">통계 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
